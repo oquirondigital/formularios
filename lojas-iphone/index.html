@@ -115,6 +115,7 @@
 
   /* abertura */
   .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 4px}
+  [data-step=intro] .opts{margin-top:26px}
   .chips span{font-size:14px;font-weight:300;padding:10px 14px;border-radius:12px;background:var(--panel)}
   .chips span b{color:var(--gold-2);font-family:var(--f-title);font-weight:700}
   .time{font-size:12px;color:var(--muted);margin-top:12px}
@@ -174,28 +175,19 @@
 
   <main class="stage">
 
-    <!-- ABERTURA -->
+    <!-- ABERTURA = 1ª PERGUNTA (a pessoa já cai respondendo) -->
     <section class="screen active" data-step="intro">
-      <div class="tag">Análise gratuita</div>
-      <h1>Sua loja de iPhone <em>vendendo mais</em> com anúncios</h1>
-      <div class="chips">
-        <span>Anúncios para <b>lojas de iPhone</b></span>
-        <span><b>+10</b> lojas atendidas</span>
-        <span>Análise do seu perfil</span>
-      </div>
-      <button class="btn" data-next>Quero vender mais iPhones
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-      <div class="time">Menos de 1 minuto</div>
-    </section>
-
-    <!-- 2 · LOJA FÍSICA -->
-    <section class="screen" data-step="fisica">
-      <h2>Possui loja física?</h2>
+      <div class="tag">Anúncios para lojas de iPhone</div>
+      <h1>Você possui <em>loja física</em> de celular?</h1>
       <div class="opts" data-field="fisica">
         <button class="opt" data-value="sim">Sim</button>
         <button class="opt" data-value="nao">Não</button>
       </div>
+      <div class="chips">
+        <span><b>+10</b> lojas atendidas</span>
+        <span>Análise gratuita</span>
+      </div>
+      <div class="time">Menos de 1 minuto</div>
     </section>
 
     <!-- 4 · VOLUME -->
@@ -311,8 +303,8 @@ const CONFIG = {
 };
 
 /* ========================================================= */
-const ORDER = ["intro","fisica","volume","instagram","anuncios","contato"];
-const Q_STEPS = ["fisica","volume","instagram","anuncios","contato"];
+const ORDER = ["intro","volume","instagram","anuncios","contato"];
+const Q_STEPS = ["intro","volume","instagram","anuncios","contato"];
 const state = {
   lead_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
   answers:{}, contato:{}, sent:false, history:["intro"]
@@ -404,6 +396,7 @@ document.querySelectorAll(".opts").forEach(group => {
   group.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
     group.querySelectorAll(".opt").forEach(o => o.classList.remove("sel"));
     btn.classList.add("sel"); state.answers[field] = btn.dataset.value;
+    if (state.history.length === 1) px(["trackCustom","InicioFormulario"]);
     setTimeout(() => {
       next();
     }, 240);
